@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Calculate, visualize, and reduce your carbon footprint with eco-friendly tracking and personalized, dynamic action strategies.">
+  <title>Carbon Footprint Awareness Platform | Track & Reduce Your Carbon Impact</title>
+  
+  <!-- CSS Library CDNs -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css" rel="stylesheet">
+  
+  <!-- Custom CSS Style -->
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <nav class="app-sidebar" aria-label="Main Navigation">
+      <div class="sidebar-brand">
+        <i class="bi bi-leaf-fill" aria-hidden="true"></i>
+        <h2>EcoImpact</h2>
+      </div>
+      
+      <ul class="sidebar-menu">
+        <li class="sidebar-menu-item active" id="nav-dashboard">
+          <a href="#dashboard" role="button" aria-current="page">
+            <i class="bi bi-speedometer2" aria-hidden="true"></i>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li class="sidebar-menu-item" id="nav-calculator">
+          <a href="#calculator" role="button">
+            <i class="bi bi-calculator" aria-hidden="true"></i>
+            <span>Footprint Calculator</span>
+          </a>
+        </li>
+        <li class="sidebar-menu-item" id="nav-insights">
+          <a href="#insights" role="button">
+            <i class="bi bi-chat-square-text" aria-hidden="true"></i>
+            <span>Eco Recommendations</span>
+          </a>
+        </li>
+      </ul>
+      
+      <div class="sidebar-footer">
+        <small class="d-block text-muted mb-2">Target Goals</small>
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <i class="bi bi-geo-alt-fill text-muted" aria-hidden="true"></i>
+          <span>Global Avg: 400kg</span>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <i class="bi bi-check-circle-fill text-success" aria-hidden="true"></i>
+          <span>Net-Zero: 150kg</span>
+        </div>
+      </div>
+    </nav>
+    
+    <!-- Main Content Area -->
+    <main class="main-content">
+      
+      <!-- Top header bar -->
+      <header class="top-header">
+        <div>
+          <h1 class="h3 m-0 text-white">EcoImpact Platform</h1>
+          <p class="text-muted small m-0">Track your impact, cultivate change.</p>
+        </div>
+        <div>
+          <span class="badge-eco badge-eco-success">
+            <i class="bi bi-shield-fill-check" aria-hidden="true"></i> Standalone Mode Enabled
+          </span>
+        </div>
+      </header>
+
+      <!-- VIEW 1: DASHBOARD (Default) -->
+      <section id="view-dashboard" class="app-view">
+        
+        <!-- Hero Tagline Card -->
+        <div class="glass-card d-flex align-items-center justify-content-between p-4 mb-4 flex-wrap gap-3">
+          <div>
+            <h2 class="h4">Your Climate Dashboard</h2>
+            <p class="text-muted m-0">Understanding your carbon footprint is the first step toward environmental stewardship. Complete the calculator to get dynamic local recommendations.</p>
+          </div>
+          <button class="btn btn-eco-primary" onclick="navigateTo('calculator')">
+            <i class="bi bi-calculator-fill me-2" aria-hidden="true"></i>Calculate Now
+          </button>
+        </div>
+
+        <div class="row">
+          <!-- Main Carbon Score Card -->
+          <div class="col-lg-5 mb-4">
+            <div class="glass-card score-card-main text-center d-flex flex-column justify-content-between h-100">
+              <div>
+                <h3 class="h5 text-white-50">Total Footprint</h3>
+                <div class="my-4">
+                  <span id="total-score-value" class="score-value">0.0</span>
+                  <span class="fs-5 text-white-50 d-block">kg CO2e / month</span>
+                </div>
+              </div>
+              <div>
+                <div class="d-flex justify-content-between text-white-50 small mb-1">
+                  <span>Carbon Score Comparison</span>
+                  <span id="score-percentage-text">Enter stats first</span>
+                </div>
+                <div class="comparison-meter" aria-hidden="true">
+                  <div id="comparison-progress-bar" class="comparison-progress bg-success" style="width: 0%"></div>
+                  <div class="comparison-marker" style="left: 37.5%;" data-label="Net-Zero (150kg)"></div>
+                  <div class="comparison-marker" style="left: 80%;" data-label="Global Avg (400kg)"></div>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                  <span id="score-status-badge" class="badge-eco badge-eco-success">No Data Entered</span>
+                  <button class="btn btn-sm text-white-50 p-0 text-decoration-underline" data-bs-toggle="modal" data-bs-target="#infoModal">About target goals</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Visual Analytics Breakdown Card -->
+          <div class="col-lg-7 mb-4">
+            <div class="glass-card h-100">
+              <h3 class="h5 mb-3 text-white">Carbon Footprint Breakdown</h3>
+              <div class="chart-container position-relative" style="height: 250px; width: 100%;">
+                <canvas id="carbonBreakdownChart" aria-label="Doughnut chart displaying transport, energy, and diet carbon footprint distribution" role="img"></canvas>
+                <div id="chart-placeholder" class="position-absolute top-50 start-50 translate-middle text-center">
+                  <i class="bi bi-pie-chart-fill text-muted display-4 mb-2" aria-hidden="true"></i>
+                  <p class="text-muted m-0">Submit the calculator to generate chart breakdown</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <!-- Summary Metrics Cards -->
+          <div class="col-md-4 mb-4">
+            <div class="glass-card p-3">
+              <div class="d-flex align-items-center gap-3">
+                <div class="rounded p-2 d-flex align-items-center justify-content-center" style="width: 45px; height: 45px; background-color: var(--primary-forest-light) !important; border: 1px solid var(--glass-border);">
+                  <i class="bi bi-car-front-fill fs-4 text-success" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <h4 class="h6 text-muted mb-0">Transport Impact</h4>
+                  <span id="metric-transport" class="h5 mb-0 fw-bold text-white">0.0 kg</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-md-4 mb-4">
+            <div class="glass-card p-3">
+              <div class="d-flex align-items-center gap-3">
+                <div class="rounded p-2 d-flex align-items-center justify-content-center" style="width: 45px; height: 45px; background-color: var(--primary-forest-light) !important; border: 1px solid var(--glass-border);">
+                  <i class="bi bi-lightning-charge-fill fs-4 text-success" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <h4 class="h6 text-muted mb-0">Home Energy Impact</h4>
+                  <span id="metric-energy" class="h5 mb-0 fw-bold text-white">0.0 kg</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="col-md-4 mb-4">
+            <div class="glass-card p-3">
+              <div class="d-flex align-items-center gap-3">
+                <div class="rounded p-2 d-flex align-items-center justify-content-center" style="width: 45px; height: 45px; background-color: var(--primary-forest-light) !important; border: 1px solid var(--glass-border);">
+                  <i class="bi bi-egg-fried fs-4 text-success" aria-hidden="true"></i>
+                </div>
+                <div>
+                  <h4 class="h6 text-muted mb-0">Dietary Impact</h4>
+                  <span id="metric-diet" class="h5 mb-0 fw-bold text-white">0.0 kg</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <!-- Daily Eco Habits Tracker (Premium Interactive Element) -->
+          <div class="col-lg-6 mb-4">
+            <div class="glass-card h-100">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h3 class="h5 m-0 text-white">Daily Habits Tracker</h3>
+                <span id="habit-score-badge" class="badge-eco badge-eco-success">0 Points</span>
+              </div>
+              <p class="text-muted small mb-4">Check off eco-friendly habits to decrease daily environmental pressure.</p>
+              
+              <div id="habits-list">
+                <div class="habit-item" onclick="toggleHabit(this, 25)">
+                  <div class="d-flex align-items-center gap-3">
+                    <div class="habit-checkbox"><i class="bi bi-check" aria-hidden="true"></i></div>
+                    <span class="fw-semibold text-white">Walked, cycled, or rode transit today</span>
+                  </div>
+                  <span class="badge bg-light text-success" style="background-color: rgba(56, 176, 0, 0.12) !important;">+25 pts</span>
+                </div>
+                <div class="habit-item" onclick="toggleHabit(this, 15)">
+                  <div class="d-flex align-items-center gap-3">
+                    <div class="habit-checkbox"><i class="bi bi-check" aria-hidden="true"></i></div>
+                    <span class="fw-semibold text-white">Turned off devices & unplugged standby draws</span>
+                  </div>
+                  <span class="badge bg-light text-success" style="background-color: rgba(56, 176, 0, 0.12) !important;">+15 pts</span>
+                </div>
+                <div class="habit-item" onclick="toggleHabit(this, 20)">
+                  <div class="d-flex align-items-center gap-3">
+                    <div class="habit-checkbox"><i class="bi bi-check" aria-hidden="true"></i></div>
+                    <span class="fw-semibold text-white">Ate vegetarian or vegan meals only</span>
+                  </div>
+                  <span class="badge bg-light text-success" style="background-color: rgba(56, 176, 0, 0.12) !important;">+20 pts</span>
+                </div>
+                <div class="habit-item" onclick="toggleHabit(this, 10)">
+                  <div class="d-flex align-items-center gap-3">
+                    <div class="habit-checkbox"><i class="bi bi-check" aria-hidden="true"></i></div>
+                    <span class="fw-semibold text-white">Kept shower time under 5 minutes</span>
+                  </div>
+                  <span class="badge bg-light text-success" style="background-color: rgba(56, 176, 0, 0.12) !important;">+10 pts</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Action Checklist & Target Goals Summary -->
+          <div class="col-lg-6 mb-4">
+            <div class="glass-card h-100 d-flex flex-column justify-content-between">
+              <div>
+                <h3 class="h5 mb-3 text-white">Eco-Impact Targets</h3>
+                <p class="text-muted small">Small habits yield grand results. Tracking carbon scores reveals potential lifestyle changes:</p>
+                <div class="d-flex flex-column gap-3 mt-3">
+                  <div class="p-3 rounded" style="background-color: var(--primary-forest-light); border-left: 4px solid var(--mint-accent); border: 1px solid var(--glass-border);">
+                    <h4 class="h6 mb-1 text-success fw-bold">Primary Target: under 150kg/month</h4>
+                    <p class="small text-muted mb-0">Necessary per-person emissions to stabilize average temperatures and meet Paris Climate goals.</p>
+                  </div>
+                  <div class="p-3 rounded" style="background-color: var(--primary-forest-light); border-left: 4px solid var(--text-muted); border: 1px solid var(--glass-border);">
+                    <h4 class="h6 mb-1 text-white fw-bold">Global Baseline: 400kg/month</h4>
+                    <p class="small text-muted mb-0">Average estimated benchmark of greenhouse footprint emissions across current global infrastructure.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Latest AI recommendations card -->
+        <div class="glass-card mb-4">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <h3 class="h5 m-0 text-white">Personal Eco Recommendations</h3>
+            <button class="btn btn-sm btn-outline-secondary" onclick="navigateTo('insights')">View Detailed Tips</button>
+          </div>
+          <div id="dashboard-insights-summary">
+            <div class="text-center py-4">
+              <i class="bi bi-stars text-muted display-6 mb-2" aria-hidden="true"></i>
+              <p class="text-muted m-0">No suggestions loaded. Complete calculations to generate personalized insights.</p>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- VIEW 2: CALCULATOR -->
+      <section id="view-calculator" class="app-view d-none">
+        
+        <div class="glass-card">
+          <h2 class="h4 mb-4 text-white">Footprint Calculator</h2>
+          <form id="calculatorForm" class="needs-validation" novalidate>
+            
+            <!-- Category Tabs Navigation -->
+            <ul class="nav nav-pills-eco mb-4" id="calculatorTabs" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="transport-tab" data-bs-toggle="pill" data-bs-target="#tab-transport" type="button" role="tab" aria-controls="tab-transport" aria-selected="true">
+                  <i class="bi bi-car-front-fill me-2" aria-hidden="true"></i>Transport
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="energy-tab" data-bs-toggle="pill" data-bs-target="#tab-energy" type="button" role="tab" aria-controls="tab-energy" aria-selected="false">
+                  <i class="bi bi-lightning-charge-fill me-2" aria-hidden="true"></i>Energy
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="diet-tab" data-bs-toggle="pill" data-bs-target="#tab-diet" type="button" role="tab" aria-controls="tab-diet" aria-selected="false">
+                  <i class="bi bi-egg-fried me-2" aria-hidden="true"></i>Diet
+                </button>
+              </li>
+            </ul>
+
+            <!-- Calculator Tabs Panels -->
+            <div class="tab-content border-top pt-4 mb-4" id="calculatorTabContent" style="border-color: var(--glass-border) !important;">
+              
+              <!-- Transport Section -->
+              <div class="tab-pane fade show active" id="tab-transport" role="tabpanel" aria-labelledby="transport-tab">
+                <div class="row g-4">
+                  <div class="col-md-6">
+                    <label for="weeklyDistance" class="form-label text-white">Weekly Distance Driven (km)</label>
+                    <input type="number" class="form-control" id="weeklyDistance" placeholder="e.g. 150" min="0" required>
+                    <div class="invalid-feedback text-danger">
+                      Please enter a valid weekly distance (0 or more).
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="fuelType" class="form-label text-white">Fuel or Vehicle Type</label>
+                    <select class="form-select" id="fuelType" required>
+                      <option value="" disabled selected>Choose fuel/vehicle type...</option>
+                      <option value="petrol">Petrol (Standard Car)</option>
+                      <option value="diesel">Diesel (Standard Car)</option>
+                      <option value="hybrid">Hybrid (Gas-Electric)</option>
+                      <option value="electric">Electric (EV)</option>
+                      <option value="public">Public Transit (Bus/Train/Metro)</option>
+                    </select>
+                    <div class="invalid-feedback text-danger">
+                      Please select your primary transit vehicle type.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Energy Section -->
+              <div class="tab-pane fade" id="tab-energy" role="tabpanel" aria-labelledby="energy-tab">
+                <div class="mb-4">
+                  <label class="form-label d-block mb-3 text-white">Home Electricity Metric Type</label>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="energyInputType" id="energyTypeKwh" value="kwh" checked>
+                    <label class="form-check-label text-white" for="energyTypeKwh">Electricity Consumption (kWh)</label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="energyInputType" id="energyTypeBill" value="bill">
+                    <label class="form-check-label text-white" for="energyTypeBill">Average Monthly Bill ($)</label>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="col-md-6" id="kwh-input-group">
+                    <label for="monthlyKwh" class="form-label text-white">Monthly Electricity Consumption (kWh)</label>
+                    <input type="number" class="form-control" id="monthlyKwh" placeholder="e.g. 350" min="0" required>
+                    <div class="invalid-feedback text-danger">
+                      Please enter a valid consumption in kWh.
+                    </div>
+                  </div>
+                  
+                  <div class="col-md-6 d-none" id="bill-input-group">
+                    <label for="monthlyBill" class="form-label text-white">Average Monthly Bill Amount ($)</label>
+                    <div class="input-group">
+                      <span class="input-group-text" style="background-color: var(--primary-forest-light); border: 2px solid var(--glass-border); border-right: none; color: var(--white);">$</span>
+                      <input type="number" class="form-control" id="monthlyBill" placeholder="e.g. 80" min="0">
+                      <div class="invalid-feedback text-danger">
+                        Please enter a valid bill amount.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Diet Section -->
+              <div class="tab-pane fade" id="tab-diet" role="tabpanel" aria-labelledby="diet-tab">
+                <span class="form-label d-block mb-3 text-white">Which lifestyle matches your food preferences?</span>
+                <div class="diet-grid" role="radiogroup" aria-label="Dietary preferences">
+                  
+                  <div class="diet-card selected" data-value="balanced" onclick="selectDietCard(this)" tabindex="0" role="radio" aria-checked="true" id="diet-opt-balanced">
+                    <i class="bi bi-bag-heart" aria-hidden="true"></i>
+                    <span>Balanced Diet</span>
+                    <small>Meat, dairy, veggies</small>
+                  </div>
+                  
+                  <div class="diet-card" data-value="heavy" onclick="selectDietCard(this)" tabindex="0" role="radio" aria-checked="false" id="diet-opt-heavy">
+                    <i class="bi bi-egg-fried" aria-hidden="true"></i>
+                    <span>Heavy Meat</span>
+                    <small>Frequent beef & pork</small>
+                  </div>
+
+                  <div class="diet-card" data-value="vegetarian" onclick="selectDietCard(this)" tabindex="0" role="radio" aria-checked="false" id="diet-opt-vegetarian">
+                    <i class="bi bi-basket" aria-hidden="true"></i>
+                    <span>Vegetarian</span>
+                    <small>No meat, includes dairy</small>
+                  </div>
+
+                  <div class="diet-card" data-value="vegan" onclick="selectDietCard(this)" tabindex="0" role="radio" aria-checked="false" id="diet-opt-vegan">
+                    <i class="bi bi-flower1" aria-hidden="true"></i>
+                    <span>Vegan</span>
+                    <small>Plant-based only</small>
+                  </div>
+                  
+                </div>
+                <input type="hidden" id="dietSelection" value="balanced">
+              </div>
+
+            </div>
+
+            <!-- Submit buttons -->
+            <div class="border-top pt-4 d-flex justify-content-between" style="border-color: var(--glass-border) !important;">
+              <button type="button" class="btn btn-eco-secondary" onclick="navigateTo('dashboard')">Cancel</button>
+              <button type="submit" class="btn btn-eco-primary" id="calculateSubmitBtn">
+                <i class="bi bi-check-circle-fill me-2" aria-hidden="true"></i>Save & Calculate
+              </button>
+            </div>
+            
+          </form>
+        </div>
+
+      </section>
+
+      <!-- VIEW 3: ECO RECOMMENDATIONS -->
+      <section id="view-insights" class="app-view d-none">
+        
+        <div class="glass-card">
+          <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+            <div>
+              <h2 class="h4 mb-1 text-white">Actionable Recommendations</h2>
+              <p class="text-muted small m-0">Custom-tailored actions built dynamically for your footprint profile.</p>
+            </div>
+            <button id="regenerate-ai-btn" class="btn btn-eco-secondary d-flex align-items-center gap-2" onclick="calculateRecommendations()">
+              <i class="bi bi-arrow-clockwise" aria-hidden="true"></i> Refresh Tips
+            </button>
+          </div>
+
+          <!-- Spinner loading window -->
+          <div id="ai-loading-container" class="spinner-container d-none" aria-live="polite">
+            <div class="spinner-eco"></div>
+            <h3 class="h5 text-white">Analyzing Footprint Data...</h3>
+            <p class="text-muted">Formulating custom reductions based on your transport, energy, and diet stats...</p>
+            <div id="sustainability-tip" class="tip-rotator mt-2 fw-semibold text-success"></div>
+          </div>
+
+          <!-- Recommendations list -->
+          <div id="ai-recommendations-list">
+            <div class="text-center py-5 text-muted">
+              <i class="bi bi-clipboard-data display-3 mb-3 text-muted" aria-hidden="true"></i>
+              <p class="fs-5">No recommendations calculated yet.</p>
+              <p class="small">Provide your metrics via the <strong>Footprint Calculator</strong> to get personalized insights.</p>
+              <div class="d-flex justify-content-center mt-3">
+                <button class="btn btn-eco-primary btn-sm" onclick="navigateTo('calculator')">Go to Calculator</button>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL: Calculation Metrics Information (Target Goals) -->
+  <div class="modal fade" id="infoModal" tabindex="-1" aria-labelledby="infoModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <header class="modal-header">
+          <h5 class="modal-title" id="infoModalLabel">
+            <i class="bi bi-info-circle-fill me-2" aria-hidden="true"></i>Global Targets Explained
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </header>
+        <div class="modal-body">
+          <p>The targets used for comparing carbon footprints are aligned with international climate goals:</p>
+          <div class="mb-3">
+            <h6 class="fw-bold text-success mb-1">Net-Zero Target (150 kg CO2e / month)</h6>
+            <p class="small text-muted mb-0">Aligned with the Paris Agreement targets to limit global warming to 1.5°C, aiming for a personal annual budget of under ~1.8 metric tons (~150 kg per month).</p>
+          </div>
+          <div>
+            <h6 class="fw-bold text-warning mb-1">Global Average (400 kg CO2e / month)</h6>
+            <p class="small text-muted mb-0">The current estimated worldwide per-capita carbon footprint average. In developed countries like the US, Canada, or Australia, the average is significantly higher (~1,200 kg CO2e / month).</p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript CDN dependencies -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  
+  <!-- Main Application Logic Script -->
+  <script src="app.js"></script>
+</body>
+</html>

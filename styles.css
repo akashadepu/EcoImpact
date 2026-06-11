@@ -1,0 +1,560 @@
+/* ==========================================================================
+   Premium Dark Eco Theme & Typography
+   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* HSL Colors for Premium Dark Eco Theme */
+  --body-bg: hsl(156, 43%, 4%);             /* #030c08 - Ultra dark eco black */
+  --primary-forest: hsl(154, 43%, 8%);      /* #071610 - Deep forest card backgrounds */
+  --primary-forest-light: hsl(154, 43%, 14%);/* #0d281d - Lighter forest for highlights */
+  
+  --mint-accent: hsl(145, 63%, 49%);        /* #2ec4b6 or #39b54a - High visibility action mint */
+  --mint-light: rgba(56, 176, 0, 0.12);     /* Transparent mint for selections */
+  --charcoal: hsl(150, 25%, 85%);           /* #d0e6dc - Crisp readability body text */
+  --text-muted: hsl(150, 15%, 65%);         /* #98b0a5 - Secondary text */
+  --white: hsl(0, 0%, 100%);
+  
+  /* Status Color Metrics (Optimized for Dark Theme Contrast) */
+  --color-success: hsl(142, 72%, 40%);      /* #2bb673 */
+  --color-warning: hsl(38, 92%, 55%);       /* #ffc107 */
+  --color-danger: hsl(354, 76%, 58%);       /* #dc3545 */
+  
+  /* UI Layout Tokens */
+  --font-family-title: 'Plus Jakarta Sans', sans-serif;
+  --font-family-body: 'Inter', sans-serif;
+  --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --border-radius-sm: 10px;
+  --border-radius-md: 20px;
+  --border-radius-lg: 28px;
+  
+  /* Glassmorphism & Borders (Dark Mode Optimization) */
+  --glass-bg: rgba(7, 22, 16, 0.75);
+  --glass-border: rgba(82, 183, 136, 0.15);
+  --glass-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  --shadow-hover: 0 20px 40px rgba(56, 176, 0, 0.06);
+}
+
+/* Dynamic glowing eco background pattern */
+body {
+  font-family: var(--font-family-body);
+  background-color: var(--body-bg);
+  background-image: 
+    radial-gradient(circle at 5% 15%, rgba(56, 176, 0, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 95% 85%, rgba(82, 183, 136, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(7, 22, 16, 0.5) 0%, transparent 80%);
+  color: var(--charcoal);
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-family-title);
+  color: var(--white);
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.text-muted {
+  color: var(--text-muted) !important;
+}
+
+/* ==========================================================================
+   Layout grid & sidebar
+   ========================================================================== */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar Styling - Darker gradient style */
+.app-sidebar {
+  width: 290px;
+  background-color: var(--primary-forest);
+  color: var(--white);
+  padding: 2.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1000;
+  transition: var(--transition-smooth);
+  box-shadow: 6px 0 30px rgba(0, 0, 0, 0.4);
+  border-right: 1px solid var(--glass-border);
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 3.5rem;
+  padding-left: 0.5rem;
+}
+
+.sidebar-brand h2 {
+  color: var(--white);
+  font-size: 1.5rem;
+  margin: 0;
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.sidebar-brand i {
+  color: var(--mint-accent);
+  font-size: 2rem;
+  filter: drop-shadow(0 2px 10px rgba(82, 183, 136, 0.4));
+}
+
+.sidebar-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sidebar-menu-item a {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  padding: 0.95rem 1.25rem;
+  border-radius: var(--border-radius-sm);
+  font-weight: 500;
+  transition: var(--transition-smooth);
+  border: 1px solid transparent;
+}
+
+.sidebar-menu-item a:hover,
+.sidebar-menu-item a:focus {
+  background-color: var(--primary-forest-light);
+  color: var(--white);
+  border-color: rgba(82, 183, 136, 0.08);
+  outline: none;
+}
+
+.sidebar-menu-item.active a {
+  background-color: var(--mint-accent);
+  color: var(--primary-forest);
+  font-weight: 700;
+  box-shadow: 0 4px 15px rgba(46, 196, 182, 0.3);
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 2rem;
+  border-top: 1px solid var(--glass-border);
+}
+
+.main-content {
+  flex: 1;
+  margin-left: 290px;
+  padding: 3rem;
+  min-height: 100vh;
+  transition: var(--transition-smooth);
+}
+
+/* ==========================================================================
+   Premium Glassmorphic Cards
+   ========================================================================== */
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--border-radius-md);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  padding: 2rem;
+  margin-bottom: 2rem;
+  transition: var(--transition-smooth);
+}
+
+.glass-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(82, 183, 136, 0.3);
+  box-shadow: var(--shadow-hover), var(--glass-shadow);
+}
+
+/* Carbon Score Card Theme override */
+.score-card-main {
+  background: linear-gradient(135deg, var(--primary-forest) 0%, var(--primary-forest-light) 100%);
+  color: var(--white);
+  border: 1px solid var(--glass-border);
+  position: relative;
+  overflow: hidden;
+}
+
+.score-card-main::before {
+  content: "";
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(82, 183, 136, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.score-value {
+  font-size: 4rem;
+  font-weight: 800;
+  letter-spacing: -2px;
+  font-family: var(--font-family-title);
+  line-height: 1;
+  color: var(--mint-accent) !important;
+  text-shadow: 0 4px 20px rgba(82, 183, 136, 0.2);
+}
+
+.comparison-meter {
+  height: 14px;
+  background-color: rgba(255, 255, 255, 0.08);
+  border-radius: 50px;
+  overflow: hidden;
+  position: relative;
+  margin: 1.25rem 0;
+}
+
+.comparison-progress {
+  height: 100%;
+  border-radius: 50px;
+  transition: width 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.comparison-marker {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background-color: rgba(255, 255, 255, 0.6);
+  z-index: 2;
+}
+
+.comparison-marker::after {
+  content: attr(data-label);
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* ==========================================================================
+   Habits Tracker Widget
+   ========================================================================== */
+.habit-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.95rem 1.15rem;
+  border-radius: var(--border-radius-sm);
+  background-color: var(--primary-forest-light);
+  border: 1px solid var(--glass-border);
+  margin-bottom: 0.75rem;
+  transition: var(--transition-smooth);
+  cursor: pointer;
+  color: var(--charcoal);
+}
+
+.habit-item:hover {
+  border-color: var(--mint-accent);
+  background-color: rgba(82, 183, 136, 0.08);
+  transform: translateX(4px);
+  color: var(--white);
+}
+
+.habit-checkbox {
+  width: 22px;
+  height: 22px;
+  border: 2px solid rgba(82, 183, 136, 0.4);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-smooth);
+  color: var(--primary-forest);
+  font-size: 0.85rem;
+}
+
+.habit-item.completed {
+  border-color: var(--mint-accent);
+  background-color: rgba(82, 183, 136, 0.15);
+  color: var(--white);
+}
+
+.habit-item.completed .habit-checkbox {
+  background-color: var(--mint-accent);
+  border-color: var(--mint-accent);
+}
+
+.habit-item.completed span {
+  text-decoration: line-through;
+  opacity: 0.7;
+}
+
+/* ==========================================================================
+   UI Components, Badges, & Forms
+   ========================================================================== */
+.badge-eco {
+  padding: 0.6rem 1.1rem;
+  border-radius: 50px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.badge-eco-success {
+  background-color: rgba(43, 182, 115, 0.15);
+  color: #55d095;
+}
+
+.badge-eco-warning {
+  background-color: rgba(255, 193, 7, 0.15);
+  color: #ffdb66;
+}
+
+.badge-eco-danger {
+  background-color: rgba(220, 53, 69, 0.15);
+  color: #ff7f8a;
+}
+
+/* Dark Mode Form Inputs */
+.form-control, .form-select {
+  background-color: var(--primary-forest);
+  color: var(--white);
+  border: 2px solid var(--glass-border);
+  border-radius: var(--border-radius-sm);
+  padding: 0.85rem 1.15rem;
+  font-weight: 500;
+  transition: var(--transition-smooth);
+}
+
+.form-control:focus, .form-select:focus {
+  background-color: var(--primary-forest-light);
+  color: var(--white);
+  border-color: var(--mint-accent);
+  box-shadow: 0 0 0 4px rgba(82, 183, 136, 0.15);
+  outline: none;
+}
+
+.form-control::placeholder {
+  color: var(--text-muted);
+}
+
+.nav-pills-eco .nav-link {
+  color: var(--charcoal);
+  background: var(--primary-forest);
+  border: 2px solid var(--glass-border);
+  border-radius: var(--border-radius-sm);
+  padding: 0.85rem 1.5rem;
+  font-weight: 700;
+  margin-right: 0.75rem;
+  margin-bottom: 0.5rem;
+  transition: var(--transition-smooth);
+}
+
+.nav-pills-eco .nav-link:hover {
+  background: var(--primary-forest-light);
+  border-color: var(--mint-accent);
+  color: var(--white);
+}
+
+.nav-pills-eco .nav-link.active {
+  background: var(--mint-accent);
+  color: var(--primary-forest);
+  border-color: var(--mint-accent);
+  box-shadow: 0 5px 15px rgba(82, 183, 136, 0.25);
+}
+
+/* Custom Diet Choices */
+.diet-card {
+  background-color: var(--primary-forest);
+  border: 2px solid var(--glass-border);
+  border-radius: var(--border-radius-md);
+  padding: 1.5rem 1rem;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+}
+
+.diet-card:hover {
+  border-color: var(--mint-accent);
+  background-color: var(--primary-forest-light);
+  transform: scale(1.03);
+}
+
+.diet-card i {
+  font-size: 2.25rem;
+  color: var(--mint-accent);
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.diet-card.selected {
+  border-color: var(--mint-accent);
+  background-color: rgba(82, 183, 136, 0.12);
+  box-shadow: 0 5px 15px rgba(82, 183, 136, 0.1);
+}
+
+.diet-card.selected i {
+  color: var(--mint-accent);
+}
+
+.diet-card span {
+  color: var(--white);
+  font-weight: 600;
+}
+
+.diet-card small {
+  color: var(--text-muted);
+}
+
+/* Premium Primary/Secondary Buttons */
+.btn-eco-primary {
+  background-color: var(--mint-accent);
+  color: var(--primary-forest);
+  font-weight: 700;
+  padding: 0.9rem 2rem;
+  border-radius: var(--border-radius-sm);
+  border: none;
+  transition: var(--transition-smooth);
+  box-shadow: 0 5px 15px rgba(82, 183, 136, 0.25);
+}
+
+.btn-eco-primary:hover,
+.btn-eco-primary:focus {
+  background-color: hsl(145, 63%, 55%);
+  color: var(--primary-forest);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(82, 183, 136, 0.35);
+}
+
+.btn-eco-secondary {
+  background-color: transparent;
+  color: var(--mint-accent);
+  font-weight: 700;
+  padding: 0.9rem 2rem;
+  border-radius: var(--border-radius-sm);
+  border: 2px solid var(--mint-accent);
+  transition: var(--transition-smooth);
+}
+
+.btn-eco-secondary:hover,
+.btn-eco-secondary:focus {
+  background-color: rgba(82, 183, 136, 0.12);
+  color: var(--mint-accent);
+  transform: translateY(-2px);
+}
+
+/* AI Recommendation Panels */
+.recommendation-card {
+  border: 1px solid var(--glass-border);
+  border-left: 6px solid var(--mint-accent);
+  background-color: var(--primary-forest);
+  padding: 1.5rem;
+  border-radius: 6px var(--border-radius-md) var(--border-radius-md) 6px;
+  margin-bottom: 1.25rem;
+  transition: var(--transition-smooth);
+}
+
+.recommendation-card:hover {
+  transform: translateX(6px);
+  border-color: rgba(82, 183, 136, 0.3);
+  box-shadow: var(--shadow-hover);
+}
+
+.recommendation-card.difficulty-easy { border-left-color: var(--mint-accent); }
+.recommendation-card.difficulty-medium { border-left-color: #ffd166; }
+.recommendation-card.difficulty-hard { border-left-color: #ef476f; }
+
+/* Rotating Spinner */
+.spinner-eco {
+  width: 4rem;
+  height: 4rem;
+  border: 5px solid var(--primary-forest-light);
+  border-top: 5px solid var(--mint-accent);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.api-badge {
+  font-size: 0.8rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 50px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Modal Dark styling overrides */
+.modal-content {
+  background-color: var(--primary-forest);
+  border: 1px solid var(--glass-border);
+  color: var(--white);
+}
+
+.modal-header {
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.modal-footer {
+  border-top: 1px solid var(--glass-border);
+}
+
+/* Accessibility Focus Outline */
+*:focus-visible {
+  outline: 3px solid var(--mint-accent);
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Responsive Adaptations
+   ========================================================================== */
+@media (max-width: 991.98px) {
+  .app-sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+    padding: 1.5rem;
+    border-right: none;
+    border-bottom: 1px solid var(--glass-border);
+  }
+  
+  .sidebar-brand {
+    margin-bottom: 1.5rem;
+  }
+  
+  .sidebar-menu {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .main-content {
+    margin-left: 0;
+    padding: 2rem;
+  }
+  
+  .app-container {
+    flex-direction: column;
+  }
+}
